@@ -1,0 +1,14 @@
+[Unit]
+Description=SSH SOCKS5 Proxy
+After=network.target
+
+[Service]
+User=your_username                   # Linux user running the service
+Group=your_username                  # Usually same as user
+ExecStart=/usr/bin/ssh -D 1080 -C -N -i /home/your_username/.ssh/ssh_key user@your-vps-ip
+Restart=always                       # Auto-reconnect if dropped
+RestartSec=1                         # Wait 10 sec before restarting
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target           # Start at boot
